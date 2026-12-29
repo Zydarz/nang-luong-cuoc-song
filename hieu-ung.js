@@ -5,6 +5,8 @@
   const loai = new URLSearchParams(location.search).get("hieu") || cv.dataset.loai;  // ?hieu=mua để xem thử
   if (!["mua", "nang", "dem"].includes(loai)) return;
   const ctx = cv.getContext("2d");
+  cv.closest(".mo-man")?.classList.add("co-hieu-ung", "hu-" + loai);
+  const may = Array.from({ length: 3 }, (_, i) => ({ x: i / 3, y: .25 + i * .22, r: .35 + i * .08, v: .00012 + i * .00004 }));
   const dt = innerWidth < 760;              // điện thoại: ít hạt hơn
   const tl = Math.min(devicePixelRatio || 1, 2);
   let W = 0, H = 0, hat = [], chay = true, t0 = 0;
@@ -18,7 +20,7 @@
   }
   function tao(dau) {
     if (loai === "mua") return { x: r(-50, W + 50), y: dau ? r(-H, H) : r(-80, -10), d: r(10, 22), v: r(7, 12), a: r(.3, .55) };
-    if (loai === "nang") return { x: r(0, W), y: r(0, H), s: r(1.5, 3.4), vx: r(.05, .3), vy: r(-.25, -.05), p: r(0, 6.3), a: r(.55, .95) };
+    if (loai === "nang") return { x: r(0, W), y: r(0, H), s: r(1.5, 3.4), vx: r(.2, .7), vy: r(-.6, -.15), p: r(0, 6.3), a: r(.55, .95) };
     return { x: r(0, W), y: r(H * .25, H), s: r(1.4, 2.8), vx: r(-.3, .3), vy: r(-.25, .15), p: r(0, 6.3) };
   }
 
@@ -43,16 +45,23 @@
       const am = ctx.createLinearGradient(W, 0, 0, H);
       am.addColorStop(0, "rgba(255,190,90,.38)"); am.addColorStop(1, "rgba(255,215,150,.12)");
       ctx.fillStyle = am; ctx.fillRect(0, 0, W, H);
+      for (const m of may) {
+        m.x += m.v * k; if (m.x > 1.4) m.x = -.4;
+        const cx = m.x * W, cy = m.y * H, R = m.r * Math.max(W, H);
+        const bm = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+        bm.addColorStop(0, "rgba(120,80,40,.22)"); bm.addColorStop(1, "rgba(120,80,40,0)");
+        ctx.fillStyle = bm; ctx.beginPath(); ctx.ellipse(cx, cy, R, R * .45, 0, 0, 6.3); ctx.fill();
+      }
       ctx.globalCompositeOperation = "lighter";
       const q = ctx.createRadialGradient(mx, my, 0, mx, my, Math.max(W, H) * .55);
       q.addColorStop(0, `rgba(255,236,170,${.55 + .15 * g})`); q.addColorStop(.35, "rgba(255,200,90,.18)"); q.addColorStop(1, "rgba(255,200,90,0)");
       ctx.fillStyle = q; ctx.fillRect(0, 0, W, H);
       const L = Math.hypot(W, H) * 1.1;
       for (let i = 0; i < 7; i++) {
-        const goc = Math.PI * (.58 + i * .075) + Math.sin(t / 4000 + i) * .012;
+        const goc = Math.PI * (.58 + i * .075) + Math.sin(t / 3000) * .07 + Math.sin(t / 1700 + i) * .015;
         const rong = .035 + (i % 3) * .015;
         const lg = ctx.createLinearGradient(mx, my, mx + Math.cos(goc) * L, my + Math.sin(goc) * L);
-        const do_ = (.34 + .14 * Math.sin(t / 1800 + i * 1.7)) * (i % 2 ? .7 : 1);
+        const do_ = (.3 + .22 * Math.sin(t / 1400 + i * 1.7)) * (i % 2 ? .7 : 1);
         lg.addColorStop(0, `rgba(255,226,140,${do_})`); lg.addColorStop(.9, "rgba(255,226,140,0)");
         ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(mx, my);
         ctx.lineTo(mx + Math.cos(goc - rong) * L, my + Math.sin(goc - rong) * L);
