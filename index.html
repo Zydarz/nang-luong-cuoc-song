@@ -34,7 +34,7 @@
   <div class="mo-man-chu">
     <span class="huy-hieu"><i></i>Hành trình chữ S · Kể chuyện bằng giọng đọc ấm áp</span>
     <h1>Năng Lượng Cuộc Sống</h1>
-    <p class="khau-hieu">“Truyện audio về những người bình thường, ở khắp mọi miền đất nước”</p>
+    <a class="khau-hieu" id="ten-ngau" href="tap/04-ca-dem.html">Tập 04: Ca đêm</a>
     <div class="mo-man-nut">
       <a class="nut-phat" id="nut-ngau" href="tap/04-ca-dem.html#nghe"><span class="vong">▶</span><span><small>Tập 04 · Miền Nam</small><b>Nghe truyện: Ca đêm</b></span></a>
       <div class="song-am" aria-hidden="true"><i style="height:16px;animation-delay:0.0s"></i><i style="height:28px;animation-delay:0.1s"></i><i style="height:20px;animation-delay:0.2s"></i><i style="height:36px;animation-delay:0.3s"></i><i style="height:24px;animation-delay:0.4s"></i><i style="height:40px;animation-delay:0.5s"></i><i style="height:20px;animation-delay:0.6s"></i><i style="height:32px;animation-delay:0.7s"></i><i style="height:16px;animation-delay:0.8s"></i><i style="height:28px;animation-delay:0.9s"></i><i style="height:20px;animation-delay:1.0s"></i><i style="height:36px;animation-delay:1.1s"></i></div>
@@ -50,7 +50,8 @@
 var m=document.getElementById("mo-man"),n=document.getElementById("nut-ngau");
 m.style.backgroundImage="url('"+t.a+"')";n.href="tap/"+t.u+".html#nghe";
 n.querySelector("small").textContent="Tập "+String(t.s).padStart(2,"0")+" · "+t.m;
-n.querySelector("b").textContent="Nghe truyện: "+t.t;})();</script>
+n.querySelector("b").textContent="Nghe truyện: "+t.t;
+var k=document.getElementById("ten-ngau");k.href="tap/"+t.u+".html";k.textContent="Tập "+String(t.s).padStart(2,"0")+": "+t.t;})();</script>
 
 <section class="khoi" id="tap-moi">
   <div class="dau-khoi"><div><span class="nhan-muc">Mới lên sóng</span><h2>Tập mới phát sóng</h2></div><a href="thu-vien/index.html">Xem tất cả trong Thư viện →</a></div>
