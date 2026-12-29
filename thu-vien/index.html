@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Thư viện truyện · Năng Lượng Cuộc Sống</title>
+<meta name="description" content="Tìm và đọc 4 truyện audio theo vùng miền, seri, chủ đề.">
+<meta property="og:title" content="Thư viện truyện · Năng Lượng Cuộc Sống">
+<meta property="og:description" content="Tìm và đọc 4 truyện audio theo vùng miền, seri, chủ đề.">
+
+<meta name="theme-color" content="#FFF6DF">
+<link rel="icon" href="../logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kieu.css">
+<script>try{document.documentElement.dataset.che=localStorage.getItem("che-do")||"";document.documentElement.style.setProperty("--co-chu",(localStorage.getItem("co-chu")||"1.18")+"rem")}catch(_){}</script>
+</head>
+<body class="trang-thu-vien">
+<a class="bo-qua" href="#noi-dung">Bỏ qua tới nội dung</a>
+<header class="dau">
+  <a class="logo" href="../index.html"><img src="../logo/logo-tron.png" alt="" width="40" height="40"><span>Năng Lượng Cuộc Sống</span></a>
+  <nav class="menu" aria-label="Menu chính"><a href="../index.html">Trang chủ</a><a href="../thu-vien/index.html" class=dang>Thư viện truyện</a><a href="../index.html#hanh-trinh">Vùng miền</a><a href="../index.html#seri">Seri</a><a href="../gioi-thieu.html">Giới thiệu</a></nav>
+  <div class="dau-phai">
+    <a class="tim" href="../thu-vien/index.html#tim" aria-label="Tìm truyện">⌕</a>
+    <a class="mxh yt nho" href="https://www.youtube.com/@Nangluongcuocsong2026" target="_blank" rel="noopener" aria-label="Kênh YouTube">▶ <span>YouTube</span></a><a class="mxh fb nho" href="https://www.facebook.com/nang.luong.cuoc.song.2026" target="_blank" rel="noopener" aria-label="Fanpage Facebook">f <span>Facebook</span></a>
+  </div>
+</header>
+<div id="noi-dung">
+<main class="khung-rong">
+<section class="dau-thu-vien">
+  <div>
+    <span class="nhan-muc">Hành trình chữ S</span>
+    <h1>Thư viện truyện</h1>
+    <p class="thong-ke">4 truyện · 4 vùng miền · 2 seri</p>
+    <div class="o-tim lon" id="tim"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Tìm theo tên truyện, nhân vật, địa danh…" aria-label="Tìm truyện"></div>
+  </div>
+  <figure class="polaroid nghieng-phai"><img src="../anh/01-chuyen-do-cuoi-ngay-nho.jpg" alt="" width="720" height="405"><figcaption>Lưu trữ giọng đọc &amp; ký ức <b>4</b></figcaption></figure>
+</section>
+<div class="loc-nhanh-dt"><button type="button" class="chip-loc dang" data-nhanh="">Tất cả</button><button type="button" class="chip-loc" data-nhanh="Miền Bắc">Miền Bắc</button><button type="button" class="chip-loc" data-nhanh="Miền Trung">Miền Trung</button><button type="button" class="chip-loc" data-nhanh="Miền Nam">Miền Nam</button><button type="button" class="chip-loc" data-nhanh="Miền Tây">Miền Tây</button><button type="button" class="chip-loc mo-loc" id="mo-loc">☰ Bộ lọc</button></div>
+<div class="bo-cuc-thu-vien">
+  <aside class="bo-loc" id="bo-loc" aria-label="Bộ lọc">
+    <div class="bo-loc-dau"><h2>Bộ lọc</h2><button type="button" class="dong" id="dong-loc" aria-label="Đóng">✕</button></div>
+    <fieldset><legend>Seri</legend><label class="o-chon"><input type="checkbox" data-nhom="r" value="cuoc-song"><span>Cuộc sống</span><em>4</em></label><label class="o-chon"><input type="checkbox" data-nhom="r" value="gia-dinh"><span>Năng lượng tích cực – Gia đình</span><em>0</em></label></fieldset>
+    <fieldset><legend>Vùng miền</legend><label class="o-chon"><input type="checkbox" data-nhom="m" value="Miền Bắc"><span>Miền Bắc</span><em>1</em></label><label class="o-chon"><input type="checkbox" data-nhom="m" value="Miền Trung"><span>Miền Trung</span><em>1</em></label><label class="o-chon"><input type="checkbox" data-nhom="m" value="Miền Nam"><span>Miền Nam</span><em>1</em></label><label class="o-chon"><input type="checkbox" data-nhom="m" value="Miền Tây"><span>Miền Tây</span><em>1</em></label></fieldset>
+    <fieldset><legend>Chủ đề</legend><div class="day-the nho"><button type="button" class="the-giay" data-nhom="c" data-gt="Hiểu lầm">Hiểu lầm</button><button type="button" class="the-giay" data-nhom="c" data-gt="Hà Nội xưa">Hà Nội xưa</button><button type="button" class="the-giay" data-nhom="c" data-gt="Người lao động">Người lao động</button><button type="button" class="the-giay" data-nhom="c" data-gt="Người lạ tử tế">Người lạ tử tế</button><button type="button" class="the-giay" data-nhom="c" data-gt="Nhớ thương">Nhớ thương</button><button type="button" class="the-giay" data-nhom="c" data-gt="Thầm lặng">Thầm lặng</button><button type="button" class="the-giay" data-nhom="c" data-gt="Thật thà">Thật thà</button><button type="button" class="the-giay" data-nhom="c" data-gt="Tình cha con">Tình cha con</button><button type="button" class="the-giay" data-nhom="c" data-gt="Tình mẹ con">Tình mẹ con</button><button type="button" class="the-giay" data-nhom="c" data-gt="Tình xóm giềng">Tình xóm giềng</button><button type="button" class="the-giay" data-nhom="c" data-gt="Vượt khó">Vượt khó</button><button type="button" class="the-giay" data-nhom="c" data-gt="Đứng dậy">Đứng dậy</button></div></fieldset>
+    <fieldset><legend>Thời lượng</legend>
+      <label class="o-chon"><input type="radio" name="p" value="" checked><span>Tất cả</span></label>
+      <label class="o-chon"><input type="radio" name="p" value="0-15"><span>Dưới 15 phút</span></label>
+      <label class="o-chon"><input type="radio" name="p" value="15-20"><span>15–20 phút</span></label>
+      <label class="o-chon"><input type="radio" name="p" value="20-999"><span>Trên 20 phút</span></label>
+    </fieldset>
+    <label class="cong-tac"><input type="checkbox" id="chi-yt"><span>Có bản nghe YouTube</span></label>
+    <button type="button" class="xoa-loc" id="xoa-loc">Xóa bộ lọc</button>
+    <button type="button" class="nut chinh ap-dung" id="ap-dung">Áp dụng</button>
+  </aside>
+  <section>
+    <div class="thanh-sap">
+      <div class="dang-loc" id="dang-loc"></div>
+      <label>Sắp xếp <select id="sap"><option value="moi">Mới nhất</option><option value="cu">Cũ nhất</option><option value="az">A–Z</option><option value="ngan">Ngắn nhất</option></select></label>
+      <div class="kieu-xem" role="group" aria-label="Kiểu hiển thị"><button type="button" data-kieu="luoi" class="dang" aria-label="Dạng lưới">▦</button><button type="button" data-kieu="hang" aria-label="Dạng danh sách">≡</button></div>
+    </div>
+    <div class="luoi-truyen" id="luoi"></div>
+    <p class="trong" id="trong" hidden>Chưa có truyện nào khớp. Thử bỏ bớt bộ lọc nhé.</p>
+    <div class="chan-luoi-truyen"><span id="dem"></span><button type="button" class="nut chinh" id="them">Xem thêm</button></div>
+  </section>
+</div>
+</main>
+<script src="danh-muc.js"></script>
+<script src="../thu-vien.js"></script>
+</div>
+<footer class="chan">
+  <div class="sao" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="chan-luoi">
+    <div class="chan-gioi-thieu">
+      <a class="logo sang" href="../index.html"><img src="../logo/logo-tron.png" alt="" width="44" height="44"><span>Năng Lượng Cuộc Sống</span></a>
+      <p>Truyện audio về những người bình thường, ở khắp mọi miền đất nước</p>
+      <div class="chan-mxh"><a class="mxh yt " href="https://www.youtube.com/@Nangluongcuocsong2026" target="_blank" rel="noopener" aria-label="Kênh YouTube">▶ <span>YouTube</span></a><a class="mxh fb " href="https://www.facebook.com/nang.luong.cuoc.song.2026" target="_blank" rel="noopener" aria-label="Fanpage Facebook">f <span>Facebook</span></a></div>
+    </div>
+    <div><h4>Thư viện</h4><a href="../thu-vien/index.html">Tất cả truyện</a><a href="../index.html#tap-moi">Tập mới</a><a href="../index.html#chu-de">Chủ đề</a></div>
+    <div><h4>Vùng miền</h4><a href="../mien/mien-bac.html">Miền Bắc</a><a href="../mien/mien-trung.html">Miền Trung</a><a href="../mien/mien-nam.html">Miền Nam</a><a href="../mien/mien-tay.html">Miền Tây</a></div>
+    <div><h4>Seri</h4><a href="../seri/cuoc-song.html">Cuộc sống</a><a href="../seri/gia-dinh.html">Năng lượng tích cực – Gia đình</a><a href="../gioi-thieu.html">Giới thiệu</a></div>
+  </div>
+  <p class="chan-cuoi">© Năng Lượng Cuộc Sống · Truyện audio tiếng Việt</p>
+</footer>
+<nav class="thanh-tab" aria-label="Điều hướng nhanh"><a href="../index.html"><b>⌂</b>Trang chủ</a><a href="../thu-vien/index.html" class=dang><b>☰</b>Thư viện</a><a href="../index.html#hanh-trinh"><b>◎</b>Vùng miền</a><a href="../index.html#seri"><b>▤</b>Seri</a></nav>
+</body>
+</html>
