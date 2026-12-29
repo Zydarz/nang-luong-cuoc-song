@@ -13,12 +13,12 @@
   function coDinh() {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * tl; cv.height = H * tl; ctx.setTransform(tl, 0, 0, tl, 0, 0);
-    const so = { mua: dt ? 70 : 160, nang: dt ? 22 : 45, dem: dt ? 18 : 36 }[loai];
+    const so = { mua: dt ? 70 : 160, nang: dt ? 35 : 70, dem: dt ? 18 : 36 }[loai];
     hat = Array.from({ length: so }, () => tao(true));
   }
   function tao(dau) {
     if (loai === "mua") return { x: r(-50, W + 50), y: dau ? r(-H, H) : r(-80, -10), d: r(10, 22), v: r(7, 12), a: r(.3, .55) };
-    if (loai === "nang") return { x: r(0, W), y: r(0, H), s: r(1, 2.6), vx: r(.05, .3), vy: r(-.25, -.05), p: r(0, 6.3), a: r(.3, .7) };
+    if (loai === "nang") return { x: r(0, W), y: r(0, H), s: r(1.5, 3.4), vx: r(.05, .3), vy: r(-.25, -.05), p: r(0, 6.3), a: r(.55, .95) };
     return { x: r(0, W), y: r(H * .25, H), s: r(1.4, 2.8), vx: r(-.3, .3), vy: r(-.25, .15), p: r(0, 6.3) };
   }
 
@@ -35,21 +35,37 @@
         ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(h.x + h.d * .18, h.y - h.d); ctx.stroke();
       }
     } else if (loai === "nang") {
-      // tia nắng chéo, khẽ thở
-      const g = .5 + .5 * Math.sin(t / 2600);
-      for (let i = 0; i < 4; i++) {
-        const x = W * (.12 + i * .2);
-        const lg = ctx.createLinearGradient(x, 0, x + W * .25, H);
-        lg.addColorStop(0, `rgba(255,214,120,${.16 + .08 * g})`); lg.addColorStop(1, "rgba(255,214,120,0)");
-        ctx.fillStyle = lg; ctx.beginPath();
-        ctx.moveTo(x, 0); ctx.lineTo(x + W * (.05 + i * .012), 0); ctx.lineTo(x + W * .32, H); ctx.lineTo(x + W * .2, H); ctx.fill();
+      // quầng mặt trời góc trên phải + tia nắng toả xuống, khẽ thở
+      const g = .5 + .5 * Math.sin(t / 2200);
+      const mx = W * .86, my = -H * .06;
+      // phủ sắc vàng cam ấm để nắng nổi trên nền kem
+      ctx.globalCompositeOperation = "multiply";
+      const am = ctx.createLinearGradient(W, 0, 0, H);
+      am.addColorStop(0, "rgba(255,190,90,.38)"); am.addColorStop(1, "rgba(255,215,150,.12)");
+      ctx.fillStyle = am; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      const q = ctx.createRadialGradient(mx, my, 0, mx, my, Math.max(W, H) * .55);
+      q.addColorStop(0, `rgba(255,236,170,${.55 + .15 * g})`); q.addColorStop(.35, "rgba(255,200,90,.18)"); q.addColorStop(1, "rgba(255,200,90,0)");
+      ctx.fillStyle = q; ctx.fillRect(0, 0, W, H);
+      const L = Math.hypot(W, H) * 1.1;
+      for (let i = 0; i < 7; i++) {
+        const goc = Math.PI * (.58 + i * .075) + Math.sin(t / 4000 + i) * .012;
+        const rong = .035 + (i % 3) * .015;
+        const lg = ctx.createLinearGradient(mx, my, mx + Math.cos(goc) * L, my + Math.sin(goc) * L);
+        const do_ = (.34 + .14 * Math.sin(t / 1800 + i * 1.7)) * (i % 2 ? .7 : 1);
+        lg.addColorStop(0, `rgba(255,226,140,${do_})`); lg.addColorStop(.9, "rgba(255,226,140,0)");
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(mx, my);
+        ctx.lineTo(mx + Math.cos(goc - rong) * L, my + Math.sin(goc - rong) * L);
+        ctx.lineTo(mx + Math.cos(goc + rong) * L, my + Math.sin(goc + rong) * L); ctx.fill();
       }
+      ctx.globalCompositeOperation = "source-over";
       for (const h of hat) {
         h.x += h.vx * k; h.y += h.vy * k; h.p += .02 * k;
         if (h.y < -5 || h.x > W + 5) Object.assign(h, tao(false), { y: H + 5 });
-        ctx.fillStyle = `rgba(255,236,170,${h.a * (.5 + .5 * Math.sin(h.p))})`;
+        ctx.fillStyle = `rgba(255,248,210,${h.a * (.4 + .6 * Math.sin(h.p))})`; ctx.shadowColor = "rgba(255,220,120,.9)"; ctx.shadowBlur = 8;
         ctx.beginPath(); ctx.arc(h.x, h.y, h.s, 0, 6.3); ctx.fill();
       }
+      ctx.shadowBlur = 0;
     } else {
       // đêm: phủ xanh tối nhẹ + đom đóm
       ctx.fillStyle = "rgba(20,30,60,.16)"; ctx.fillRect(0, 0, W, H);
