@@ -20,14 +20,14 @@
     c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
   const domXam = document.createElement("canvas"); domXam.width = domXam.height = 128;
   { const c = domXam.getContext("2d"), g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, "rgba(215,208,198,1)"); g.addColorStop(.5, "rgba(225,218,208,.5)"); g.addColorStop(1, "rgba(235,230,220,0)");
+    g.addColorStop(0, "rgba(150,142,134,1)"); g.addColorStop(.45, "rgba(170,162,152,.55)"); g.addColorStop(1, "rgba(190,184,176,0)");
     c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
   const mauLa = ["#7FA650", "#A8B84A", "#E0A23A", "#C9702E", "#5E8C46"];
 
   function coDinh() {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * tl; cv.height = H * tl; ctx.setTransform(tl, 0, 0, tl, 0, 0);
-    const so = { mua: dt ? 70 : 160, nang: dt ? 35 : 70, dem: dt ? 18 : 36, suong: dt ? 9 : 16, khoi: dt ? 14 : 26, den: dt ? 16 : 32, nuoc: dt ? 40 : 80, gio: dt ? 12 : 22 }[loai];
+    const so = { mua: dt ? 70 : 160, nang: dt ? 35 : 70, dem: dt ? 18 : 36, suong: dt ? 9 : 16, khoi: dt ? 18 : 34, den: dt ? 16 : 32, nuoc: dt ? 40 : 80, gio: dt ? 12 : 22 }[loai];
     hat = Array.from({ length: so }, () => tao(true));
   }
   function tao(dau) {
@@ -35,7 +35,7 @@
     if (loai === "nang") return { x: r(0, W), y: r(0, H), s: r(1.5, 3.4), vx: r(.2, .7), vy: r(-.6, -.15), p: r(0, 6.3), a: r(.55, .95) };
     if (loai === "suong") return { x: dau ? r(-.3, 1.1) * W : -W * .45, y: r(.3, 1) * H, w: r(.4, .8) * W, v: r(.2, .5), a: r(.5, .8) };
     if (loai === "khoi") { const nguon = [.18, .5, .82][Math.floor(r(0, 3))];
-      return { x: nguon * W + r(-30, 30), y: dau ? r(.2, 1.05) * H : H + 30, s: r(40, 75), v: r(.45, .85), p: r(0, 6.3), a: r(.55, .8) }; }
+      return { x: nguon * W + r(-30, 30), y: dau ? r(.2, 1.05) * H : H + 30, s: r(40, 75), v: r(.45, .85), p: r(0, 6.3), a: r(.7, .95) }; }
     if (loai === "den") return { x: r(.1, .9) * W, y: dau ? r(.3, 1) * H : H + 5, s: r(1.8, 3.6), v: r(.5, 1.3), p: r(0, 6.3) };
     if (loai === "nuoc") return { x: r(0, W), y: r(.58, 1) * H, w: r(14, 50), p: r(0, 6.3), v: r(.15, .45) };
     if (loai === "gio") return { x: dau ? r(-.1, 1) * W : -20, y: r(0, .9) * H, s: r(8, 14), vx: r(1.4, 3), p: r(0, 6.3), q: r(0, 6.3), vq: r(.02, .06), c: mauLa[Math.floor(r(0, mauLa.length))] };
@@ -108,7 +108,7 @@
         const tien = 1 - h.y / H;                       // 0 ở đáy, 1 ở đỉnh
         if (h.y < -h.s * 2) Object.assign(h, tao(false));
         const s2 = h.s * (1 + tien * 2.2);
-        ctx.globalAlpha = Math.max(0, h.a * (1 - tien * .9));
+        ctx.globalAlpha = Math.max(0, h.a * (1 - tien * .75));
         ctx.drawImage(domXam, h.x - s2, h.y - s2, s2 * 2, s2 * 2);
       }
       ctx.globalAlpha = 1;
