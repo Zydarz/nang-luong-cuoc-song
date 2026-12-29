@@ -483,3 +483,10 @@ html[data-che="toi"] .thanh-tab { background: rgba(30, 20, 16, .96); }
   .mat-troi { left: 14px; font-size: 1.6rem; }
   .truyen { line-height: 1.85; }
 }
+
+/* ===== Tìm trong nội dung truyện ===== */
+mark { background: #ffe08a; color: inherit; border-radius: 3px; padding: 0 2px; }
+html[data-che="toi"] mark { background: #7a5a12; }
+.the-trich { font-family: var(--serif); font-size: .86rem; line-height: 1.5; color: var(--nau-vua); background: rgba(255, 224, 138, .18); border-left: 3px solid var(--vang); padding: 6px 8px; border-radius: 0 6px 6px 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.the-trich small { font-family: var(--sans); font-weight: 600; color: var(--cam-dam); font-size: .72rem; }
+@media (max-width: 760px) { .luoi-truyen .the-trich { -webkit-line-clamp: 3; } }

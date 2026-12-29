@@ -31,6 +31,28 @@
     $("#nghe").scrollIntoView({ behavior: "smooth", block: "center" });
   }));
 
+  // Đến từ kết quả tìm kiếm (#tim=...): tô sáng từ khóa và cuộn tới chỗ đầu tiên
+  if (location.hash.startsWith("#tim=")) {
+    const khongDau = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+    const q = decodeURIComponent(location.hash.slice(5)).trim().replace(/\s+/g, " ");
+    const d = khongDau(q) !== q.toLowerCase();
+    const chuan = s => [...s.normalize("NFC")].map(ch => d ? (ch.toLowerCase().charAt(0) || ch) : (khongDau(ch).charAt(0) || ch)).join("");
+    const laChu = ch => !!ch && /[\p{L}\p{N}]/u.test(ch);
+    const cum = chuan(q);
+    const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    if (cum) $$(".truyen p").forEach(p => {
+      const g = p.textContent.normalize("NFC"), n = chuan(g), vung = [];
+      let k = n.indexOf(cum);
+      while (k >= 0) { if (!laChu(n[k - 1]) && !laChu(n[k + cum.length])) vung.push([k, k + cum.length]); k = n.indexOf(cum, k + 1); }
+      if (!vung.length) return;
+      let ra = "", c = 0;
+      for (const [x, y] of vung) { ra += esc(g.slice(c, x)) + "<mark>" + esc(g.slice(x, y)) + "</mark>"; c = y; }
+      p.innerHTML = ra + esc(g.slice(c));
+    });
+    const dau = $(".truyen mark");
+    if (dau) setTimeout(() => dau.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+  }
+
   const link = location.href.split("#")[0];
   $("#chia-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
   $("#chep").addEventListener("click", async e => {

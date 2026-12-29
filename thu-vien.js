@@ -19,31 +19,94 @@
   if (ts.get("seri")) chon.r.add(ts.get("seri"));
   $("#q").value = chon.q;
 
+  // ---- So khớp ----
+  // Gõ có dấu: so có dấu (chỉ bỏ hoa/thường). Gõ không dấu: so không dấu.
+  // Đổi từng ký tự một để vị trí trong bản đã chuẩn hóa khớp với bản gốc (dùng cho trích đoạn, tô sáng).
+  const coDau = q => khongDau(q) !== q.toLowerCase();
+  const chuan = (s, d) => [...s.normalize("NFC")].map(ch => d ? (ch.toLowerCase().charAt(0) || ch) : (khongDau(ch).charAt(0) || ch)).join("");
+  const laChu = ch => !!ch && /[\p{L}\p{N}]/u.test(ch);
+  // Các vị trí khớp NGUYÊN TỪ của cụm `c` trong chuỗi `n`
+  function viTri(n, c) {
+    const ra = []; if (!c) return ra;
+    let k = n.indexOf(c);
+    while (k >= 0) { if (!laChu(n[k - 1]) && !laChu(n[k + c.length])) ra.push([k, k + c.length]); k = n.indexOf(c, k + 1); }
+    return ra;
+  }
+  function boTim() {
+    const q = chon.q.trim().replace(/\s+/g, " ");
+    const d = coDau(q);
+    const cum = chuan(q, d);
+    return { q, d, cum, tu: cum.split(" ").filter(Boolean) };
+  }
+
+  // ---- Toàn văn: tải noi-dung.js khi cần ----
+  let ND = null, dangTai = false;
+  function taiNoiDung() {
+    if (ND || dangTai) return;
+    dangTai = true;
+    const s = document.createElement("script");
+    s.src = "noi-dung.js";
+    s.onload = () => {
+      ND = {};
+      for (const [u, g0] of Object.entries(window.NOI_DUNG || {})) { const g = g0.normalize("NFC"); ND[u] = { g, n: chuan(g, false), l: chuan(g, true) }; }
+      dangTai = false; ve();
+    };
+    s.onerror = () => { dangTai = false; };
+    document.head.appendChild(s);
+  }
+  function trichDoan(u, b) {
+    const d = ND && ND[u]; if (!d) return "";
+    const ban = b.d ? d.l : d.n;
+    const dau = viTri(ban, b.cum)[0]; if (!dau) return "";
+    let a = Math.max(0, dau[0] - 70), z = Math.min(d.g.length, dau[1] + 140);
+    while (a > 0 && d.g[a - 1] !== " ") a--;
+    while (z < d.g.length && d.g[z] !== " ") z++;
+    const g = d.g.slice(a, z);
+    let ra = "", p = 0;
+    for (const [x, y] of viTri(ban.slice(a, z), b.cum)) { ra += esc(g.slice(p, x)) + "<mark>" + esc(g.slice(x, y)) + "</mark>"; p = y; }
+    ra += esc(g.slice(p));
+    return (a > 0 ? "…" : "") + ra + (z < d.g.length ? "…" : "");
+  }
+
   function loc() {
-    const tu = khongDau(chon.q.trim()).split(/\s+/).filter(Boolean);
-    let kq = DS.filter(t =>
-      tu.every(w => t.k.includes(w)) &&
+    const b = boTim();
+    if (b.tu.length) taiNoiDung();
+    let kq = DS.filter(t => {
+      if (b.tu.length) {
+        const meta = chuan([t.t, t.n, t.h, t.m, t.c.join(" ")].join(" "), b.d);
+        t._ten = b.tu.every(w => viTri(meta, w).length > 0);
+        t._van = !t._ten && !!ND && !!ND[t.u] && viTri(b.d ? ND[t.u].l : ND[t.u].n, b.cum).length > 0;
+      } else { t._ten = true; t._van = false; }
+      return (t._ten || t._van) &&
       (!chon.r.size || chon.r.has(t.r)) &&
       (!chon.m.size || chon.m.has(t.m)) &&
       (!chon.c.size || t.c.some(c => chon.c.has(c))) &&
       (!chon.y || t.y) &&
-      (!chon.p || (() => { const [a, b] = chon.p.split("-").map(Number); return t.p >= a && t.p < b; })()));
-    const so = { moi: (a, b) => b.s - a.s, cu: (a, b) => a.s - b.s, az: (a, b) => a.t.localeCompare(b.t, "vi"), ngan: (a, b) => a.p - b.p };
-    return kq.sort(so[chon.sap]);
+      (!chon.p || (() => { const [a, z] = chon.p.split("-").map(Number); return t.p >= a && t.p < z; })());
+    });
+    const so = { moi: (a, z) => z.s - a.s, cu: (a, z) => a.s - z.s, az: (a, z) => a.t.localeCompare(z.t, "vi"), ngan: (a, z) => a.p - z.p };
+    // Khớp tên, giới thiệu xếp trước; khớp trong nội dung xếp sau
+    return kq.sort((a, z) => (z._ten - a._ten) || so[chon.sap](a, z));
   }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const the = (t, i) => `<a class="the" href="../tap/${t.u}.html" style="--nghieng:${[-1, 1, -.5, .5][i % 4]}deg">
+  const the = (t, i) => {
+    const b = boTim();
+    const trich = b.tu.length && ND ? trichDoan(t.u, b) : "";
+    const neo = trich ? "#tim=" + encodeURIComponent(b.q) : "";
+    return `<a class="the${trich ? " co-trich" : ""}" href="../tap/${t.u}.html${neo}" style="--nghieng:${[-1, 1, -.5, .5][i % 4]}deg">
   <span class="the-anh"><img src="../anh/${t.a}-nho.jpg" alt="" loading="lazy" width="720" height="405"><b class="the-so">Tập ${String(t.s).padStart(2, "0")}</b></span>
   <span class="the-than"><span class="the-seri">${esc(tenSeri[t.r] || "")}</span><strong>${esc(t.t)}</strong>
-  <span class="the-noi">📍 ${esc(t.n)}</span><span class="the-mo">${esc(t.h)}</span>
+  <span class="the-noi">📍 ${esc(t.n)}</span>${trich ? `<span class="the-trich"><small>Trong truyện:</small> ${trich}</span>` : `<span class="the-mo">${esc(t.h)}</span>`}
   <span class="the-chan"><span class="chip">${esc(t.m)}</span><span>⏱ ${t.p} phút</span>${t.y ? '<span class="co-yt">▶ Nghe</span>' : ""}</span></span></a>`;
+  };
 
   function ve() {
     const kq = loc();
     $("#luoi").innerHTML = kq.slice(0, hien).map(the).join("");
     $("#luoi").classList.toggle("dang-hang", chon.kieu === "hang");
-    $("#trong").hidden = kq.length > 0;
+    $("#trong").hidden = kq.length > 0 || dangTai;
+    $("#dang-tim").hidden = !dangTai;
     $("#dem").innerHTML = kq.length ? `Đang xem <b>1–${Math.min(hien, kq.length)}</b> / ${kq.length}` : "";
     $("#them").hidden = hien >= kq.length;
     $("#them").textContent = `Xem thêm ${Math.min(MOI_LAN, kq.length - hien)} truyện`;
